@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form SNBP – Sistem Pakar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div>
+            <div class="header-title">Sistem Pakar – SNBP</div>
+            <div class="header-sub">Seleksi Nasional Berdasarkan Prestasi</div>
+        </div>
+        <nav class="header-nav">
+            <a href="/" class="nav-link">← Beranda</a>
+            <a href="/snbt" class="nav-link">Coba SNBT →</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container" style="max-width:900px;">
+
+    {% if errors %}
+    <div class="alert-error">
+        <strong>⚠️ Perbaiki input berikut:</strong>
+        <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/snbp">
+
+        <div class="card">
+            <div class="card-title">Pilihan Program Studi (SNBP: Maks 2 Pilihan)</div>
+
+            <div class="section-divider">Pilihan Pertama</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas / PTN Pilihan 1</label>
+                    <select name="univ1" id="univ1" onchange="updateProdi('univ1','prodi1','S1')" required>
+                        <option value="" disabled selected>-- Pilih Universitas --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 1</label>
+                    <select name="prodi1" id="prodi1" required>
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-divider">Pilihan Kedua</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas / PTN Pilihan 2</label>
+                    <select name="univ2" id="univ2" onchange="updateProdi('univ2','prodi2','S1')" required>
+                        <option value="" disabled selected>-- Pilih Universitas --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 2</label>
+                    <select name="prodi2" id="prodi2" required>
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Indeks &amp; Data Sekolah</div>
+            <div class="form-grid form-grid-3">
+                <div class="form-group">
+                    <label>Akreditasi Sekolah</label>
+                    <select name="akreditasi" required>
+                        <option value="A">A – Unggul</option>
+                        <option value="B" selected>B – Baik Sekali</option>
+                        <option value="C">C – Baik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Peringkat Sekolah di Kab/Kota</label>
+                    <select name="peringkat" required>
+                        <option value="1">10 Besar Kab/Kota</option>
+                        <option value="2" selected>11–20 Besar Kab/Kota</option>
+                        <option value="3">Di luar 20 Besar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nilai Rata-rata Mapel Pendukung
+                        <span class="label-hint">Mapel utama sesuai prodi (Biologi, Mat, dll)</span>
+                    </label>
+                    <input type="number" name="nilai_mapel" min="0" max="100" step="0.1" value="80" required>
+                </div>
+            </div>
+
+            <div class="section-divider">Data Alumni di Prodi &amp; Universitas Tujuan</div>
+            <div class="alumni-grid">
+                <div class="alumni-box">
+                    <div class="alumni-label">Pilihan 1</div>
+                    <div class="form-group">
+                        <label>Alumni diterima SNBP/SNBT di Univ+Prodi Pilihan 1</label>
+                        <input type="number" name="alumni_p1" min="0" max="200" value="0" placeholder="0 jika tidak ada">
+                    </div>
+                    <div class="form-group" style="margin-top:12px;">
+                        <label>Ada alumni diterima SNBP Pilihan 1 tapi tidak daftar ulang?</label>
+                        <div class="radio-row">
+                            <label class="r-opt"><input type="radio" name="alumni_tdk_daftar1" value="tidak" checked> Tidak / Tidak Tahu</label>
+                            <label class="r-opt"><input type="radio" name="alumni_tdk_daftar1" value="ya"> Ya, ada</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="alumni-box">
+                    <div class="alumni-label">Pilihan 2</div>
+                    <div class="form-group">
+                        <label>Alumni diterima SNBP/SNBT di Univ+Prodi Pilihan 2</label>
+                        <input type="number" name="alumni_p2" min="0" max="200" value="0" placeholder="0 jika tidak ada">
+                    </div>
+                    <div class="form-group" style="margin-top:12px;">
+                        <label>Ada alumni diterima SNBP Pilihan 2 tapi tidak daftar ulang?</label>
+                        <div class="radio-row">
+                            <label class="r-opt"><input type="radio" name="alumni_tdk_daftar2" value="tidak" checked> Tidak / Tidak Tahu</label>
+                            <label class="r-opt"><input type="radio" name="alumni_tdk_daftar2" value="ya"> Ya, ada</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Nilai Rapor Semester 1–5</div>
+            <p style="font-size:.86rem; color:var(--text-muted); margin-bottom:16px;">
+                Masukkan rata-rata nilai <strong>semua mata pelajaran</strong> per semester (skala 0–100). Kosongkan jika semester belum ada nilainya.
+            </p>
+            <div class="sem-grid">
+                {% for i in range(1,6) %}
+                <div class="sem-item">
+                    <label>Sem {{ i }}</label>
+                    <input type="number" name="sem{{ i }}" min="0" max="100" step="0.01"
+                           placeholder="—" oninput="updateRaporPreview()">
+                </div>
+                {% endfor %}
+            </div>
+            <div class="rapor-preview" id="rapor-preview">
+                Rata-rata: <strong id="avg-display">—</strong> &nbsp;|&nbsp; Tren: <strong id="tren-display">—</strong>
+            </div>
+
+            <div class="section-divider">Kesesuaian Jurusan SMA dengan Prodi Tujuan</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Kesesuaian Jurusan dengan Prodi Pilihan 1</label>
+                    <select name="kesesuaian1">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kesesuaian Jurusan dengan Prodi Pilihan 2</label>
+                    <select name="kesesuaian2">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Prestasi <span style="font-size:.75rem; font-weight:400; color:var(--text-muted);">(Opsional – centang yang dimiliki)</span></div>
+            <div class="prestasi-grid">
+                <label class="check-item"><input type="checkbox" name="prestasi" value="olimpiade_nasional"> Olimpiade Tingkat Nasional</label>
+                <label class="check-item"><input type="checkbox" name="prestasi" value="olimpiade_provinsi"> Olimpiade Tingkat Provinsi</label>
+                <label class="check-item"><input type="checkbox" name="prestasi" value="olimpiade_kota"> Olimpiade Tingkat Kota/Kabupaten</label>
+                <label class="check-item"><input type="checkbox" name="prestasi" value="olahraga_nasional"> Olahraga Tingkat Nasional</label>
+                <label class="check-item"><input type="checkbox" name="prestasi" value="seni_nasional"> Seni/Budaya Tingkat Nasional</label>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-bottom:40px;">
+            <button type="submit" class="btn btn-primary btn-lg">
+                Analisis Peluang SNBP 
+            </button>
+        </div>
+    </form>
+</div>
+
+<footer>
+    <strong>Sistem Pakar </strong> – Prediksi SNBP &amp; SNBT | Data bersifat edukatif
+</footer>
+
+<script id="univ-data" type="application/json">
+{{ UNIVERSITAS_DATA | tojson }}
+</script>
+<script>
+const UNIV_DATA = JSON.parse(document.getElementById('univ-data').textContent);
+
+function updateProdi(univId, prodiId, filterJenjang) {
+    const univCode = document.getElementById(univId).value;
+    const prodiSel = document.getElementById(prodiId);
+    prodiSel.innerHTML = '<option value="">-- Pilih Program Studi --</option>';
+    if (!univCode || !UNIV_DATA[univCode]) return;
+    Object.entries(UNIV_DATA[univCode].prodi).forEach(([name, info]) => {
+        const jenjang = info.jenjang || 'S1';
+        // SNBP hanya tampilkan S1
+        if (filterJenjang === 'S1' && jenjang !== 'S1') return;
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = `${name} (${jenjang}) — PG Rapor: ≥${info.pg_raport}`;
+        prodiSel.appendChild(opt);
+    });
+}
+
+function updateRaporPreview() {
+    const vals = [];
+    for (let i = 1; i <= 5; i++) {
+        const el = document.querySelector(`input[name="sem${i}"]`);
+        const v = parseFloat(el ? el.value : '');
+        if (!isNaN(v) && v > 0) vals.push(v);
+    }
+    if (vals.length === 0) {
+        document.getElementById('avg-display').textContent = '—';
+        document.getElementById('tren-display').textContent = '—';
+        return;
+    }
+    const avg = vals.reduce((a,b)=>a+b,0) / vals.length;
+    document.getElementById('avg-display').textContent = avg.toFixed(2);
+    if (vals.length >= 2) {
+        const diffs = vals.slice(1).map((v,i) => v - vals[i]);
+        const avgDiff = diffs.reduce((a,b)=>a+b,0) / diffs.length;
+        const el = document.getElementById('tren-display');
+        if (avgDiff > 1.5) { el.textContent = '📈 Naik'; el.style.color='#10b981'; }
+        else if (avgDiff < -1.5) { el.textContent = '📉 Turun'; el.style.color='#ef4444'; }
+        else { el.textContent = '➡️ Stabil'; el.style.color='#f59e0b'; }
+    }
+}
+</script>
+</body>
+</html>

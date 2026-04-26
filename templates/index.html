@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Prediksi SNBP &amp; SNBT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="page-hero">
+    <span class="hero-tag">Sistem Pakar</span>
+    <h1 class="hero-title">Prediksi Peluang Lolos<br>SNBP &amp; SNBT 2026</h1>
+</section>
+
+<div class="container">
+
+    <!-- PILIH JALUR -->
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.45rem; color:var(--primary); text-align:center; margin-bottom:8px;">Pilih Jalur Seleksi</h2>
+    <p style="text-align:center; color:var(--text-muted); font-size:.88rem; margin-bottom:24px;">Klik jalur yang ingin kamu prediksi peluangnya</p>
+
+    <div class="jalur-grid">
+        <a href="/snbp" class="jalur-card snbp">
+            <h2>Jalur SNBP</h2>
+            <p>Seleksi Nasional Berdasarkan Prestasi</p>
+            <ul class="jalur-list">
+                <li>Nilai rapor semester 1–5</li>
+                <li>Akreditasi &amp; peringkat sekolah</li>
+                <li>Data alumni di prodi tujuan</li>
+                <li>Kesesuaian jurusan &amp; prestasi</li>
+                <li>Info mapel pendukung di output</li>
+                <li>2 pilihan prodi + perbandingan</li>
+            </ul>
+            <div class="jalur-badge">Nilai Rapor + Indeks Sekolah</div>
+        </a>
+        <a href="/snbt" class="jalur-card snbt">
+            <h2>Jalur SNBT</h2>
+            <p>Seleksi Nasional Berdasarkan Tes</p>
+            <ul class="jalur-list">
+                <li>7 subtest UTBK (PK, PM, LBI, LBE, PU, PPU, PBM)</li>
+                <li>Perbandingan vs passing grade historis</li>
+                <li>Daya tampung, peminat, persaingan</li>
+                <li>Analisis kekuatan per subtest</li>
+                <li>4 pilihan prodi + perbandingan</li>
+                <li>Pilihan 3&4: D3/D4 (opsional)</li>
+            </ul>
+            <div class="jalur-badge snbt-badge">Skor UTBK · 7 Subtest</div>
+        </a>
+    </div>
+
+    <div class="disclaimer-box">
+        ⚠️ <strong>Penting:</strong> Hasil prediksi ini bersifat <em>estimasi edukatif</em> berdasarkan aturan yang dirumuskan dari data historis dan mekanisme seleksi SNBP/SNBT. Passing grade UTBK berasal dari data tidak resmi (media sosial, forum mahasiswa). Bukan jaminan resmi penerimaan. Selalu konsultasikan dengan guru BK.
+    </div>
+
+</div>
+
+<footer>
+    <strong>Sistem Pakar </strong> – Prediksi SNBP &amp; SNBT | Data bersifat edukatif
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Prediksi {{ jalur }} – Sistem Pakar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-logo">{% if jalur=='SNBP' %}{% else %}{% endif %}</div>
+            <div>
+                <div class="header-title">Sistem Pakar – Hasil Prediksi {{ jalur }}</div>
+            </div>
+            <nav class="header-nav">
+                <a href="/{{ jalur|lower }}" class="nav-link">← Ubah Input</a>
+                <a href="/" class="nav-link">Beranda</a>
+                <a href="http://localhost:5001" class="nav-link" target="_blank">Sistem Fuzzy →</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container-wide" style="padding-top:32px;">
+
+        <!-- RINGKASAN INPUT -->
+        {% if jalur == 'SNBP' %}
+        <div class="input-summary-bar">
+            <span>Rata-rata Rapor: <strong>{{ rata_rapor }}</strong></span>
+            <span>Naik/Turun: <strong>{{ tren }}</strong></span>
+            <span>Akreditasi: <strong>{{ akreditasi }}</strong></span>
+            {% if semester %}
+            <span>
+                {% for i in range(5) %}{% if semester[i] > 0 %}S{{ i+1 }}:{{ semester[i] }} {% endif %}{% endfor %}
+            </span>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="input-summary-bar">
+            <span>📊 Rata-rata UTBK: <strong>{{ skor_avg }}</strong></span>
+            <span>LBI:{{ skor_bind }} | LBE:{{ skor_bing }} | PM:{{ skor_matpen }}</span>
+            <span>PU:{{ skor_pu }} | PPU:{{ skor_ppu }} | PK:{{ skor_pk }} | PBM:{{ skor_pbm }}</span>
+        </div>
+        {% endif %}
+
+        <h2 class="compare-title">Perbandingan Pilihan</h2>
+
+        <div
+            class="compare-grid {% if jalur=='SNBT' and prodi4 %}four-col{% elif jalur=='SNBT' and prodi3 %}three-col{% endif %}">
+
+            <!-- ===== PILIHAN 1 ===== -->
+            <div
+                class="result-card {% if cf1 >= cf2 and (jalur != 'SNBT' or not prodi3 or cf1 >= cf3) and (jalur != 'SNBT' or not prodi4 or cf1 >= cf4) %}winner{% endif %}">
+                {% if cf1 >= cf2 and (jalur != 'SNBT' or not prodi3 or cf1 >= cf3) and (jalur != 'SNBT' or not prodi4 or
+                cf1 >= cf4) %}
+                <div class="winner-ribbon">LEBIH UNGGUL</div>
+                {% endif %}
+                <div class="result-pilihan">Pilihan 1</div>
+                <h3 class="result-prodi">{{ prodi1 }}</h3>
+                <p class="result-univ">🏛 {{ univ1 }}</p>
+
+                <div class="cf-display {{ badge1 }}">
+                    <div class="cf-pct">{{ cf1 }}%</div>
+                    <div class="cf-label">{{ label1 }}</div>
+                    <div class="cf-sub">Certainty Factor Peluang Lolos</div>
+                </div>
+
+                <div class="peluang-bar-bg">
+                    <div class="peluang-bar-fill
+                    {% if cf1 >= 75 %}fill-green
+                    {% elif cf1 >= 55 %}fill-blue
+                    {% elif cf1 >= 35 %}fill-orange
+                    {% else %}fill-red{% endif %}" data-width="{{ cf1 }}">
+                    </div>
+                </div>
+
+                <div class="stat-mini">
+                    {% if jalur == 'SNBP' %}
+                    <span class="stat-pill">PG Rapor: {{ pg1 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt1 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm1 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio1 }}</span>
+                    {% else %}
+                    <span class="stat-pill">PG SNBT: {{ pg1 }}</span>
+                    <span class="stat-pill">Skor Kamu: {{ skor_total1 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt1 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm1 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio1 }}</span>
+                    {% endif %}
+                </div>
+
+                {% if jalur == 'SNBP' and mapel1 %}
+                <div class="mapel-info-box">
+                    <div class="mapel-info-title">Mata Pelajaran Pendukung di SMA</div>
+                    <div class="mapel-chips">
+                        {% for m in mapel1 %}<span class="mapel-chip">{{ m }}</span>{% endfor %}
+                    </div>
+                    <div class="mapel-detail">{{ mapel_info1 }}</div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ===== PILIHAN 2 ===== -->
+            <div
+                class="result-card {% if cf2 > cf1 and (jalur != 'SNBT' or not prodi3 or cf2 >= cf3) and (jalur != 'SNBT' or not prodi4 or cf2 >= cf4) %}winner{% endif %}">
+                {% if cf2 > cf1 and (jalur != 'SNBT' or not prodi3 or cf2 >= cf3) and (jalur != 'SNBT' or not prodi4 or
+                cf2 >= cf4) %}
+                <div class="winner-ribbon">LEBIH UNGGUL</div>
+                {% endif %}
+                <div class="result-pilihan">Pilihan 2</div>
+                <h3 class="result-prodi">{{ prodi2 }}</h3>
+                <p class="result-univ">🏛 {{ univ2 }}</p>
+
+                <div class="cf-display {{ badge2 }}">
+                    <div class="cf-pct">{{ cf2 }}%</div>
+                    <div class="cf-label">{{ label2 }}</div>
+                    <div class="cf-sub">Certainty Factor Peluang Lolos</div>
+                </div>
+
+                <div class="peluang-bar-bg">
+                    <div class="peluang-bar-fill
+                    {% if cf2 >= 75 %}fill-green
+                    {% elif cf2 >= 55 %}fill-blue
+                    {% elif cf2 >= 35 %}fill-orange
+                    {% else %}fill-red{% endif %}" data-width="{{ cf2 }}">
+                    </div>
+                </div>
+
+                <div class="stat-mini">
+                    {% if jalur == 'SNBP' %}
+                    <span class="stat-pill">PG Rapor: {{ pg2 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt2 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm2 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio2 }}</span>
+                    {% else %}
+                    <span class="stat-pill">PG SNBT: {{ pg2 }}</span>
+                    <span class="stat-pill">Skor Kamu: {{ skor_total2 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt2 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm2 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio2 }}</span>
+                    {% endif %}
+                </div>
+
+                {% if jalur == 'SNBP' and mapel2 %}
+                <div class="mapel-info-box">
+                    <div class="mapel-info-title"> Mata Pelajaran Pendukung di SMA</div>
+                    <div class="mapel-chips">
+                        {% for m in mapel2 %}<span class="mapel-chip">{{ m }}</span>{% endfor %}
+                    </div>
+                    <div class="mapel-detail">{{ mapel_info2 }}</div>
+                </div>
+                {% endif %}
+
+                <div class="alasan-toggle-btn" onclick="toggleAlasan('al2')">
+                    🔍 Lihat Detail Inferensi ({{ alasan2|length }} aturan) ▾
+                </div>
+                <div id="al2" class="alasan-content" style="display:none;">
+                    <ul class="alasan-list">
+                        {% for kode, cf_val, desc in alasan2 %}
+                        <li class="alasan-item">
+                            <span class="alasan-kode">{{ kode }}</span>
+                            <span
+                                class="alasan-cf {% if cf_val.startswith('+') %}cf-pos{% elif cf_val.startswith('-') %}cf-neg{% endif %}">{{
+                                cf_val }}</span>
+                            <span>{{ desc }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===== PILIHAN 3 (SNBT D3/D4 OPSIONAL) ===== -->
+            {% if jalur == 'SNBT' and prodi3 %}
+            <div class="result-card {% if cf3 > cf1 and cf3 > cf2 and (not prodi4 or cf3 >= cf4) %}winner{% endif %}">
+                {% if cf3 > cf1 and cf3 > cf2 and (not prodi4 or cf3 >= cf4) %}
+                <div class="winner-ribbon">LEBIH UNGGUL</div>
+                {% endif %}
+                <div class="result-pilihan">Pilihan 3 (D3/D4)</div>
+                <h3 class="result-prodi">{{ prodi3 }}</h3>
+                <p class="result-univ">🏛 {{ univ3 }}</p>
+
+                <div class="cf-display {{ badge3 }}">
+                    <div class="cf-pct">{{ cf3 }}%</div>
+                    <div class="cf-label">{{ label3 }}</div>
+                    <div class="cf-sub">Certainty Factor Peluang Lolos</div>
+                </div>
+
+                <div class="peluang-bar-bg">
+                    <div class="peluang-bar-fill
+                    {% if cf3 >= 75 %}fill-green
+                    {% elif cf3 >= 55 %}fill-blue
+                    {% elif cf3 >= 35 %}fill-orange
+                    {% else %}fill-red{% endif %}" data-width="{{ cf3 }}">
+                    </div>
+                </div>
+
+                <div class="stat-mini">
+                    <span class="stat-pill">PG SNBT: {{ pg3 }}</span>
+                    <span class="stat-pill">Skor Kamu: {{ skor_total3 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt3 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm3 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio3 }}</span>
+                </div>
+
+                <div class="alasan-toggle-btn" onclick="toggleAlasan('al3')">
+                    Lihat Detail Inferensi ({{ alasan3|length }} aturan)
+                </div>
+                <div id="al3" class="alasan-content" style="display:none;">
+                    <ul class="alasan-list">
+                        {% for kode, cf_val, desc in alasan3 %}
+                        <li class="alasan-item">
+                            <span class="alasan-kode">{{ kode }}</span>
+                            <span
+                                class="alasan-cf {% if cf_val.startswith('+') %}cf-pos{% elif cf_val.startswith('-') %}cf-neg{% endif %}">{{
+                                cf_val }}</span>
+                            <span>{{ desc }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ===== PILIHAN 4 (SNBT D3 OPSIONAL) ===== -->
+            {% if jalur == 'SNBT' and prodi4 %}
+            <div class="result-card {% if cf4 > cf1 and cf4 > cf2 and cf4 > cf3 %}winner{% endif %}">
+                {% if cf4 > cf1 and cf4 > cf2 and cf4 > cf3 %}
+                <div class="winner-ribbon">LEBIH UNGGUL</div>
+                {% endif %}
+                <div class="result-pilihan">Pilihan 4 (D3)</div>
+                <h3 class="result-prodi">{{ prodi4 }}</h3>
+                <p class="result-univ">🏛 {{ univ4 }}</p>
+
+                <div class="cf-display {{ badge4 }}">
+                    <div class="cf-pct">{{ cf4 }}%</div>
+                    <div class="cf-label">{{ label4 }}</div>
+                    <div class="cf-sub">Certainty Factor Peluang Lolos</div>
+                </div>
+
+                <div class="peluang-bar-bg">
+                    <div class="peluang-bar-fill
+                    {% if cf4 >= 75 %}fill-green
+                    {% elif cf4 >= 55 %}fill-blue
+                    {% elif cf4 >= 35 %}fill-orange
+                    {% else %}fill-red{% endif %}" data-width="{{ cf4 }}">
+                    </div>
+                </div>
+
+                <div class="stat-mini">
+                    <span class="stat-pill">PG SNBT: {{ pg4 }}</span>
+                    <span class="stat-pill">Skor Kamu: {{ skor_total4 }}</span>
+                    <span class="stat-pill">Daya Tampung: {{ dt4 }}</span>
+                    <span class="stat-pill">Peminat: {{ pm4 }}</span>
+                    <span class="stat-pill">Rasio 1:{{ rasio4 }}</span>
+                </div>
+
+                <div class="alasan-toggle-btn" onclick="toggleAlasan('al4')">
+                    Lihat Detail Inferensi ({{ alasan4|length }} aturan)
+                </div>
+                <div id="al4" class="alasan-content" style="display:none;">
+                    <ul class="alasan-list">
+                        {% for kode, cf_val, desc in alasan4 %}
+                        <li class="alasan-item">
+                            <span class="alasan-kode">{{ kode }}</span>
+                            <span
+                                class="alasan-cf {% if cf_val.startswith('+') %}cf-pos{% elif cf_val.startswith('-') %}cf-neg{% endif %}">{{
+                                cf_val }}</span>
+                            <span>{{ desc }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+
+        </div><!-- end compare-grid -->
+
+        <!-- ===== REKOMENDASI AKHIR ===== -->
+        <div class="rec-final-box">
+            <h3>💡 Rekomendasi Sistem Pakar</h3>
+            {% if jalur == 'SNBP' %}
+            {% if cf1 > cf2 %}
+            <p>Berdasarkan analisis, <strong>{{ prodi1 }} – {{ univ1 }}</strong> memiliki peluang lebih tinggi
+                (<strong>{{ cf1 }}%</strong> vs {{ cf2 }}%). Namun tetap pertimbangkan pilihan kedua sebagai cadangan
+                yang realistis.</p>
+            {% elif cf2 > cf1 %}
+            <p>Berdasarkan analisis, <strong>{{ prodi2 }} – {{ univ2 }}</strong> memiliki peluang lebih tinggi
+                (<strong>{{ cf2 }}%</strong> vs {{ cf1 }}%). Pertimbangkan menjadikannya pilihan utama.</p>
+            {% else %}
+            <p>Kedua pilihan memiliki peluang yang hampir setara (<strong>{{ cf1 }}%</strong>). Pertimbangkan faktor
+                lain seperti lokasi, prospek kerja, dan biaya hidup.</p>
+            {% endif %}
+            {% else %}
+            {% set best_cf = [cf1, cf2, cf3, cf4]|max if prodi4 else ([cf1, cf2, cf3]|max if prodi3 else [cf1, cf2]|max)
+            %}
+            {% if best_cf == cf1 %}
+            <p><strong>{{ prodi1 }} – {{ univ1 }}</strong> memiliki peluang tertinggi (<strong>{{ cf1 }}%</strong>).
+                {% elif best_cf == cf2 %}
+            <p><strong>{{ prodi2 }} – {{ univ2 }}</strong> memiliki peluang tertinggi (<strong>{{ cf2 }}%</strong>).
+                {% elif prodi3 and best_cf == cf3 %}
+            <p><strong>{{ prodi3 }} – {{ univ3 }}</strong> (D3/D4) memiliki peluang tertinggi (<strong>{{ cf3
+                    }}%</strong>).
+                {% else %}
+            <p><strong>{{ prodi4 }} – {{ univ4 }}</strong> (D3) memiliki peluang tertinggi (<strong>{{ cf4
+                    }}%</strong>).
+                {% endif %}
+                {% if best_cf < 40 %} Namun semua pilihan masih di bawah 50% — pertimbangkan untuk meningkatkan skor
+                    UTBK melalui tryout intensif.</p>
+                    {% elif best_cf >= 70 %}
+                    Pertahankan kualitas belajar dan pastikan pilihan ini sesuai dengan minat jangka panjangmu.</p>
+            {% else %}
+            Tetap tingkatkan skor UTBK untuk memperbesar peluang.</p>
+            {% endif %}
+            {% endif %}
+        </div>
+
+        <!-- DISCLAIMER -->
+        <div class="disclaimer-small">
+            ⚠️ Hasil ini bersifat estimasi. Passing grade berdasarkan data tidak resmi. Selalu konsultasikan dengan guru
+            BK atau konselor akademik.
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-bar" style="margin-top:24px;">
+            <a href="/{{ jalur|lower }}" class="btn btn-outline">← Ubah Input {{ jalur }}</a>
+            {% if jalur == 'SNBP' %}
+            <a href="/snbt" class="btn btn-outline">Coba Prediksi SNBT →</a>
+            {% else %}
+            <a href="/snbp" class="btn btn-outline">Coba Prediksi SNBP →</a>
+            {% endif %}
+            <a href="http://localhost:5001" class="btn btn-primary" target="_blank">← Kembali ke Fuzzy</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <strong>Sistem Pakar </strong> – Prediksi SNBP &amp; SNBT | Data bersifat edukatif
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.peluang-bar-fill').forEach(bar => {
+                if(bar.dataset.width) {
+                    bar.style.width = bar.dataset.width + '%';
+                }
+            });
+        });
+
+        function toggleAlasan(id) {
+            const el = document.getElementById(id);
+            const btn = el.previousElementSibling;
+            const isOpen = el.style.display !== 'none';
+            el.style.display = isOpen ? 'none' : 'block';
+            btn.textContent = isOpen
+                ? btn.textContent.replace('▴', '▾').replace('Sembunyikan', 'Lihat')
+                : btn.textContent.replace('▾', '▴').replace('Lihat', 'Sembunyikan');
+        }
+    </script>
+</body>
+
+</html>

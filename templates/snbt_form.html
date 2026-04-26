@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form SNBT – Sistem Pakar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div>
+            <div class="header-title">Sistem Pakar – SNBT</div>
+            <div class="header-sub">Seleksi Nasional Berdasarkan Tes</div>
+        </div>
+        <nav class="header-nav">
+            <a href="/" class="nav-link">← Beranda</a>
+            <a href="/snbp" class="nav-link">Coba SNBP →</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container" style="max-width:900px;">
+
+    {% if errors %}
+    <div class="alert-error">
+        <strong>⚠️ Perbaiki input:</strong>
+        <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/snbt">
+
+        <!-- ===== PILIHAN PRODI ===== -->
+        <div class="card">
+            <div class="card-title"> Pilihan Program Studi (SNBT: Maks 4 Pilihan)</div>
+            <div style="background:#e8f4fd; border:1px solid #b8d9f0; border-radius:8px; padding:12px 16px; font-size:.84rem; color:#1a4a7a; margin-bottom:20px;">
+                ℹ️ Pada SNBT 2026: Pilihan 1 &amp; 2 adalah S1 (bisa berbeda univ), Pilihan 3 adalah D3/D4 (opsional), Pilihan 4 adalah D4 saja.
+            </div>
+
+            <div class="section-divider">Pilihan 1 — S1 (Wajib)</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas Pilihan 1</label>
+                    <select name="univ1" id="univ1" onchange="updateProdi('univ1','prodi1','S1')" required>
+                        <option value="" disabled selected>-- Pilih Universitas --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 1</label>
+                    <select name="prodi1" id="prodi1" required>
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-divider">Pilihan 2 — S1 (Wajib)</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas Pilihan 2</label>
+                    <select name="univ2" id="univ2" onchange="updateProdi('univ2','prodi2','S1')" required>
+                        <option value="" disabled selected>-- Pilih Universitas --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 2</label>
+                    <select name="prodi2" id="prodi2" required>
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-divider">Pilihan 3 — D3/D4 (Opsional)</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas Pilihan 3</label>
+                    <select name="univ3" id="univ3" onchange="updateProdi('univ3','prodi3','D3D4')">
+                        <option value="" selected>-- Tidak Memilih (Opsional) --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 3 (D3/D4)</label>
+                    <select name="prodi3" id="prodi3">
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="section-divider">Pilihan 4 — D3 (Opsional)</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Universitas Pilihan 4</label>
+                    <select name="univ4" id="univ4" onchange="updateProdi('univ4','prodi4','D3')">
+                        <option value="" selected>-- Tidak Memilih (Opsional) --</option>
+                        {% for k,v in UNIVERSITAS_DATA.items() %}
+                        <option value="{{ k }}">{{ v.nama }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi Pilihan 4 (D3)</label>
+                    <select name="prodi4" id="prodi4">
+                        <option value="">-- Pilih Universitas dulu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-divider">Kesesuaian Jurusan SMA</div>
+            <div class="form-grid form-grid-3">
+                <div class="form-group">
+                    <label>Kesesuaian dengan Prodi 1</label>
+                    <select name="kesesuaian1">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kesesuaian dengan Prodi 2</label>
+                    <select name="kesesuaian2">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kesesuaian dengan Prodi 3</label>
+                    <select name="kesesuaian3">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kesesuaian dengan Prodi 4</label>
+                    <select name="kesesuaian4">
+                        <option value="Sesuai" selected>Sesuai</option>
+                        <option value="Kurang Sesuai">Kurang Sesuai</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Skor Tryout / UTBK — 7 Subtest</div>
+            <p style="font-size:.86rem; color:var(--text-muted); margin-bottom:4px;">
+                Masukkan skor dari hasil tryout atau UTBK. Skala 200–1000 per subtest (sesuai skala resmi UTBK/SNBT).
+                <strong>Rata-rata ke-7 subtest</strong> akan dibandingkan dengan passing grade historis.
+            </p>
+
+            <div class="subtest-table">
+                <div class="subtest-row header-row">
+                    <div>No.</div><div>Nama Subtest</div><div>Kode</div><div>Skor Tryout (200–1000)</div><div>Preview</div>
+                </div>
+                {% set subtests = [
+                    ('skor_pk',    'Pengetahuan Kuantitatif',        'PK'),
+                    ('skor_mat_penalaran', 'Penalaran Matematika',   'PM'),
+                    ('skor_b_indo','Literasi Bahasa Indonesia',       'LBI'),
+                    ('skor_b_inggris','Literasi Bahasa Inggris',     'LBE'),
+                    ('skor_penalaran_umum','Penalaran Umum',         'PU'),
+                    ('skor_ppu',   'Pengetahuan &amp; Pemahaman Umum','PPU'),
+                    ('skor_pbm',   'Pemahaman Bacaan &amp; Menulis', 'PBM'),
+                ] %}
+                {% for field, label, kode in subtests %}
+                <div class="subtest-row">
+                    <div class="st-num">{{ loop.index }}</div>
+                    <div class="st-label">{{ label }}</div>
+                    <div><span class="kode-badge">{{ kode }}</span></div>
+                    <div>
+                        <input type="number" name="{{ field }}" min="0" max="1000" step="1"
+                               placeholder="200–1000" value="0"
+                               oninput="updateTotal()" class="skor-input">
+                    </div>
+                    <div class="st-bar-wrap">
+                        <div class="st-bar" id="bar-{{ loop.index }}" style="width:0%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="subtest-row total-row">
+                    <div colspan="2" style="grid-column:span 2; font-weight:700; color:var(--primary);">Rata-rata</div>
+                    <div></div>
+                    <div id="total-display" style="font-size:1.3rem; font-weight:800; color:var(--primary);">—</div>
+                    <div id="total-bar-wrap" style="display:flex; align-items:center; gap:8px;">
+                        <div style="flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden;">
+                            <div id="total-bar" style="height:100%; border-radius:4px; background:var(--primary); width:0%; transition:width .5s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div style="text-align:center; margin-bottom:40px;">
+            <button type="submit" class="btn btn-accent btn-lg">
+                Analisis Peluang SNBT 
+            </button>
+        </div>
+    </form>
+</div>
+
+<footer>
+    <strong>Sistem Pakar </strong> – Prediksi SNBP &amp; SNBT | Data bersifat edukatif
+</footer>
+
+<script id="univ-data" type="application/json">
+{{ UNIVERSITAS_DATA | tojson }}
+</script>
+<script>
+const UNIV_DATA = JSON.parse(document.getElementById('univ-data').textContent);
+
+function updateProdi(univId, prodiId, filterJenjang) {
+    const univCode = document.getElementById(univId).value;
+    const prodiSel = document.getElementById(prodiId);
+    prodiSel.innerHTML = '<option value="">-- Pilih Program Studi --</option>';
+    if (!univCode || !UNIV_DATA[univCode]) return;
+    Object.entries(UNIV_DATA[univCode].prodi).forEach(([name, info]) => {
+        const jenjang = info.jenjang || 'S1';
+        if (filterJenjang === 'S1' && jenjang !== 'S1') return;
+        if (filterJenjang === 'D3D4' && jenjang !== 'D3' && jenjang !== 'D4') return;
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = `${name} (${jenjang}) — PG SNBT: ${info.pg_utbk_snbt}`;
+        prodiSel.appendChild(opt);
+    });
+}
+
+const FIELDS = ['skor_pk','skor_mat_penalaran','skor_b_indo','skor_b_inggris','skor_penalaran_umum','skor_ppu','skor_pbm'];
+function updateTotal() {
+    const vals = FIELDS.map((f,i) => {
+        const v = parseFloat(document.querySelector(`input[name="${f}"]`)?.value || 0);
+        const pct = Math.max(0, Math.min(100, ((v - 200) / 800) * 100));
+        const bar = document.getElementById(`bar-${i+1}`);
+        if (bar) {
+            bar.style.width = pct + '%';
+            bar.style.background = v >= 700 ? '#10b981' : v >= 550 ? '#3b82f6' : v >= 400 ? '#f59e0b' : '#ef4444';
+        }
+        return v > 0 ? v : null;
+    });
+    const valid = vals.filter(v => v !== null);
+    const el = document.getElementById('total-display');
+    const bar = document.getElementById('total-bar');
+    if (valid.length > 0) {
+        const avg = valid.reduce((a,b)=>a+b,0) / 7;
+        el.textContent = avg.toFixed(1);
+        const pct = Math.max(0, Math.min(100, ((avg - 200) / 800) * 100));
+        bar.style.width = pct + '%';
+        bar.style.background = avg >= 700 ? '#10b981' : avg >= 550 ? '#3b82f6' : avg >= 400 ? '#f59e0b' : '#ef4444';
+        el.style.color = avg >= 700 ? '#10b981' : avg >= 550 ? '#3b82f6' : avg >= 400 ? '#f59e0b' : '#ef4444';
+    } else {
+        el.textContent = '—';
+        bar.style.width = '0%';
+    }
+}
+</script>
+</body>
+</html>
