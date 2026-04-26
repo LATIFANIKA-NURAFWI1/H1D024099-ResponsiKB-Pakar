@@ -14,9 +14,11 @@
             <div class="header-title">Sistem Pakar – SNBT</div>
             <div class="header-sub">Seleksi Nasional Berdasarkan Tes</div>
         </div>
-        <nav class="header-nav">
+        <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">☰</button>
+        <nav class="header-nav" id="navMenu">
             <a href="/" class="nav-link">← Beranda</a>
             <a href="/snbp" class="nav-link">Coba SNBP →</a>
+            <a href="https://h1d024099-responsi-kb-fuzzy.vercel.app/" class="nav-link" target="_blank">Sistem Fuzzy</a>
         </nav>
     </div>
 </header>
@@ -32,18 +34,17 @@
 
     <form method="POST" action="/snbt">
 
-        <!-- ===== PILIHAN PRODI ===== -->
         <div class="card">
             <div class="card-title"> Pilihan Program Studi (SNBT: Maks 4 Pilihan)</div>
-            <div style="background:#e8f4fd; border:1px solid #b8d9f0; border-radius:8px; padding:12px 16px; font-size:.84rem; color:#1a4a7a; margin-bottom:20px;">
-                ℹ️ Pada SNBT 2026: Pilihan 1 &amp; 2 adalah S1 (bisa berbeda univ), Pilihan 3 adalah D3/D4 (opsional), Pilihan 4 adalah D4 saja.
+            <div style="background:rgba(16,86,102,0.1); border:1px solid #105666; border-radius:8px; padding:12px 16px; font-size:.84rem; color:#105666; margin-bottom:20px;">
+                ℹ️ Pada SNBT 2026: Pilihan 1 &amp; 2 adalah program studi apa saja (S1/D4/D3), Pilihan 3 adalah D3/D4 (opsional), Pilihan 4 adalah D3 saja.
             </div>
 
-            <div class="section-divider">Pilihan 1 — S1 (Wajib)</div>
+            <div class="section-divider">Pilihan 1 — Wajib</div>
             <div class="form-grid">
                 <div class="form-group">
                     <label>Universitas Pilihan 1</label>
-                    <select name="univ1" id="univ1" onchange="updateProdi('univ1','prodi1','S1')" required>
+                    <select name="univ1" id="univ1" onchange="updateProdi('univ1','prodi1','semua')" required>
                         <option value="" disabled selected>-- Pilih Universitas --</option>
                         {% for k,v in UNIVERSITAS_DATA.items() %}
                         <option value="{{ k }}">{{ v.nama }}</option>
@@ -58,11 +59,11 @@
                 </div>
             </div>
 
-            <div class="section-divider">Pilihan 2 — S1 (Wajib)</div>
+            <div class="section-divider">Pilihan 2 — Wajib</div>
             <div class="form-grid">
                 <div class="form-group">
                     <label>Universitas Pilihan 2</label>
-                    <select name="univ2" id="univ2" onchange="updateProdi('univ2','prodi2','S1')" required>
+                    <select name="univ2" id="univ2" onchange="updateProdi('univ2','prodi2','semua')" required>
                         <option value="" disabled selected>-- Pilih Universitas --</option>
                         {% for k,v in UNIVERSITAS_DATA.items() %}
                         <option value="{{ k }}">{{ v.nama }}</option>
@@ -111,38 +112,6 @@
                     <label>Program Studi Pilihan 4 (D3)</label>
                     <select name="prodi4" id="prodi4">
                         <option value="">-- Pilih Universitas dulu --</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="section-divider">Kesesuaian Jurusan SMA</div>
-            <div class="form-grid form-grid-3">
-                <div class="form-group">
-                    <label>Kesesuaian dengan Prodi 1</label>
-                    <select name="kesesuaian1">
-                        <option value="Sesuai" selected>Sesuai</option>
-                        <option value="Kurang Sesuai">Kurang Sesuai</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Kesesuaian dengan Prodi 2</label>
-                    <select name="kesesuaian2">
-                        <option value="Sesuai" selected>Sesuai</option>
-                        <option value="Kurang Sesuai">Kurang Sesuai</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Kesesuaian dengan Prodi 3</label>
-                    <select name="kesesuaian3">
-                        <option value="Sesuai" selected>Sesuai</option>
-                        <option value="Kurang Sesuai">Kurang Sesuai</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Kesesuaian dengan Prodi 4</label>
-                    <select name="kesesuaian4">
-                        <option value="Sesuai" selected>Sesuai</option>
-                        <option value="Kurang Sesuai">Kurang Sesuai</option>
                     </select>
                 </div>
             </div>
@@ -197,7 +166,6 @@
             </div>
         </div>
 
-        <!-- SUBMIT -->
         <div style="text-align:center; margin-bottom:40px;">
             <button type="submit" class="btn btn-accent btn-lg">
                 Analisis Peluang SNBT 
@@ -223,8 +191,11 @@ function updateProdi(univId, prodiId, filterJenjang) {
     if (!univCode || !UNIV_DATA[univCode]) return;
     Object.entries(UNIV_DATA[univCode].prodi).forEach(([name, info]) => {
         const jenjang = info.jenjang || 'S1';
-        if (filterJenjang === 'S1' && jenjang !== 'S1') return;
-        if (filterJenjang === 'D3D4' && jenjang !== 'D3' && jenjang !== 'D4') return;
+        if (filterJenjang === 'semua') {
+            // tampilkan semua
+        } else if (filterJenjang === 'S1' && jenjang !== 'S1') return;
+        else if (filterJenjang === 'D3D4' && jenjang !== 'D3' && jenjang !== 'D4') return;
+        else if (filterJenjang === 'D3' && jenjang !== 'D3') return;
         const opt = document.createElement('option');
         opt.value = name;
         opt.textContent = `${name} (${jenjang}) — PG SNBT: ${info.pg_utbk_snbt}`;
@@ -258,6 +229,10 @@ function updateTotal() {
         el.textContent = '—';
         bar.style.width = '0%';
     }
+}
+
+function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
 }
 </script>
 </body>

@@ -16,17 +16,17 @@
             <div>
                 <div class="header-title">Sistem Pakar – Hasil Prediksi {{ jalur }}</div>
             </div>
-            <nav class="header-nav">
+            <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">☰</button>
+            <nav class="header-nav" id="navMenu">
                 <a href="/{{ jalur|lower }}" class="nav-link">← Ubah Input</a>
                 <a href="/" class="nav-link">Beranda</a>
-                <a href="http://localhost:5001" class="nav-link" target="_blank">Sistem Fuzzy →</a>
+                <a href="https://h1d024099-responsi-kb-fuzzy.vercel.app/" class="nav-link" target="_blank">Sistem Fuzzy →</a>
             </nav>
         </div>
     </header>
 
     <div class="container-wide" style="padding-top:32px;">
 
-        <!-- RINGKASAN INPUT -->
         {% if jalur == 'SNBP' %}
         <div class="input-summary-bar">
             <span>Rata-rata Rapor: <strong>{{ rata_rapor }}</strong></span>
@@ -51,7 +51,7 @@
         <div
             class="compare-grid {% if jalur=='SNBT' and prodi4 %}four-col{% elif jalur=='SNBT' and prodi3 %}three-col{% endif %}">
 
-            <!-- ===== PILIHAN 1 ===== -->
+            
             <div
                 class="result-card {% if cf1 >= cf2 and (jalur != 'SNBT' or not prodi3 or cf1 >= cf3) and (jalur != 'SNBT' or not prodi4 or cf1 >= cf4) %}winner{% endif %}">
                 {% if cf1 >= cf2 and (jalur != 'SNBT' or not prodi3 or cf1 >= cf3) and (jalur != 'SNBT' or not prodi4 or
@@ -103,7 +103,7 @@
                 {% endif %}
             </div>
 
-            <!-- ===== PILIHAN 2 ===== -->
+            
             <div
                 class="result-card {% if cf2 > cf1 and (jalur != 'SNBT' or not prodi3 or cf2 >= cf3) and (jalur != 'SNBT' or not prodi4 or cf2 >= cf4) %}winner{% endif %}">
                 {% if cf2 > cf1 and (jalur != 'SNBT' or not prodi3 or cf2 >= cf3) and (jalur != 'SNBT' or not prodi4 or
@@ -172,7 +172,7 @@
                 </div>
             </div>
 
-            <!-- ===== PILIHAN 3 (SNBT D3/D4 OPSIONAL) ===== -->
+            
             {% if jalur == 'SNBT' and prodi3 %}
             <div class="result-card {% if cf3 > cf1 and cf3 > cf2 and (not prodi4 or cf3 >= cf4) %}winner{% endif %}">
                 {% if cf3 > cf1 and cf3 > cf2 and (not prodi4 or cf3 >= cf4) %}
@@ -224,7 +224,7 @@
             </div>
             {% endif %}
 
-            <!-- ===== PILIHAN 4 (SNBT D3 OPSIONAL) ===== -->
+            
             {% if jalur == 'SNBT' and prodi4 %}
             <div class="result-card {% if cf4 > cf1 and cf4 > cf2 and cf4 > cf3 %}winner{% endif %}">
                 {% if cf4 > cf1 and cf4 > cf2 and cf4 > cf3 %}
@@ -276,9 +276,8 @@
             </div>
             {% endif %}
 
-        </div><!-- end compare-grid -->
+        </div>
 
-        <!-- ===== REKOMENDASI AKHIR ===== -->
         <div class="rec-final-box">
             <h3>💡 Rekomendasi Sistem Pakar</h3>
             {% if jalur == 'SNBP' %}
@@ -317,13 +316,11 @@
             {% endif %}
         </div>
 
-        <!-- DISCLAIMER -->
         <div class="disclaimer-small">
             ⚠️ Hasil ini bersifat estimasi. Passing grade berdasarkan data tidak resmi. Selalu konsultasikan dengan guru
             BK atau konselor akademik.
         </div>
 
-        <!-- ACTION BUTTONS -->
         <div class="action-bar" style="margin-top:24px;">
             <a href="/{{ jalur|lower }}" class="btn btn-outline">← Ubah Input {{ jalur }}</a>
             {% if jalur == 'SNBP' %}
@@ -331,7 +328,7 @@
             {% else %}
             <a href="/snbp" class="btn btn-outline">Coba Prediksi SNBP →</a>
             {% endif %}
-            <a href="http://localhost:5001" class="btn btn-primary" target="_blank">← Kembali ke Fuzzy</a>
+            <a href="https://h1d024099-responsi-kb-fuzzy.vercel.app/" class="btn btn-primary" target="_blank">Buka Sistem Fuzzy</a>
         </div>
 
     </div>
@@ -357,6 +354,10 @@
             btn.textContent = isOpen
                 ? btn.textContent.replace('▴', '▾').replace('Sembunyikan', 'Lihat')
                 : btn.textContent.replace('▾', '▴').replace('Lihat', 'Sembunyikan');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
         }
     </script>
 </body>

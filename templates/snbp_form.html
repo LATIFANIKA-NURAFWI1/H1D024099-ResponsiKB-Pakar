@@ -14,9 +14,11 @@
             <div class="header-title">Sistem Pakar – SNBP</div>
             <div class="header-sub">Seleksi Nasional Berdasarkan Prestasi</div>
         </div>
-        <nav class="header-nav">
+        <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">☰</button>
+        <nav class="header-nav" id="navMenu">
             <a href="/" class="nav-link">← Beranda</a>
             <a href="/snbt" class="nav-link">Coba SNBT →</a>
+            <a href="https://h1d024099-responsi-kb-fuzzy.vercel.app/" class="nav-link" target="_blank">Sistem Fuzzy</a>
         </nav>
     </div>
 </header>
@@ -207,7 +209,6 @@ function updateProdi(univId, prodiId, filterJenjang) {
     if (!univCode || !UNIV_DATA[univCode]) return;
     Object.entries(UNIV_DATA[univCode].prodi).forEach(([name, info]) => {
         const jenjang = info.jenjang || 'S1';
-        // SNBP hanya tampilkan S1
         if (filterJenjang === 'S1' && jenjang !== 'S1') return;
         const opt = document.createElement('option');
         opt.value = name;
@@ -238,6 +239,10 @@ function updateRaporPreview() {
         else if (avgDiff < -1.5) { el.textContent = '📉 Turun'; el.style.color='#ef4444'; }
         else { el.textContent = '➡️ Stabil'; el.style.color='#f59e0b'; }
     }
+}
+
+function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
 }
 </script>
 </body>

@@ -700,7 +700,7 @@ def inferensi_snbt(data, prodi_info):
     skor_ppu    = data.get('skor_ppu', 0)
     skor_pk     = data.get('skor_pk', 0)
     skor_pbm    = data.get('skor_pbm', 0)
-    kesesuaian  = data.get('kesesuaian_jurusan', 'Sesuai')
+    # Remove kesesuaian from SNBT inference
     akreditasi  = data.get('akreditasi_sekolah', 'B')
 
     pg_utbk = prodi_info['pg_utbk_snbt']
@@ -858,11 +858,6 @@ def snbt_form():
     except:
         errors.append("Skor UTBK tidak valid.")
 
-    kes1 = request.form.get('kesesuaian1', 'Sesuai')
-    kes2 = request.form.get('kesesuaian2', 'Sesuai')
-    kes3 = request.form.get('kesesuaian3', 'Sesuai')
-    kes4 = request.form.get('kesesuaian4', 'Sesuai')
-
     if errors:
         return render_template('snbt_form.html', UNIVERSITAS_DATA=UNIVERSITAS_DATA, errors=errors)
 
@@ -870,23 +865,23 @@ def snbt_form():
                  'skor_penalaran_umum':skor_pu,'skor_ppu':skor_ppu,'skor_pk':skor_pk,'skor_pbm':skor_pbm,}
 
     pi1 = UNIVERSITAS_DATA[univ1]['prodi'][prodi1]
-    cf1,al1,_,_,st1 = inferensi_snbt({**base_data,'kesesuaian_jurusan':kes1}, pi1)
+    cf1,al1,_,_,st1 = inferensi_snbt(base_data, pi1)
     l1,b1 = label_cf(cf1)
 
     pi2 = UNIVERSITAS_DATA[univ2]['prodi'][prodi2]
-    cf2,al2,_,_,st2 = inferensi_snbt({**base_data,'kesesuaian_jurusan':kes2}, pi2)
+    cf2,al2,_,_,st2 = inferensi_snbt(base_data, pi2)
     l2,b2 = label_cf(cf2)
 
     cf3,al3,l3,b3,st3,pi3,univ3_nama = 0,[],'',' ',0,{},''
     if univ3 and prodi3 and univ3 in UNIVERSITAS_DATA and prodi3 in UNIVERSITAS_DATA[univ3]['prodi']:
         pi3 = UNIVERSITAS_DATA[univ3]['prodi'][prodi3]
-        cf3,al3,_,_,st3 = inferensi_snbt({**base_data,'kesesuaian_jurusan':kes3}, pi3)
+        cf3,al3,_,_,st3 = inferensi_snbt(base_data, pi3)
         l3,b3 = label_cf(cf3); univ3_nama = UNIVERSITAS_DATA[univ3]['nama']
 
     cf4,al4,l4,b4,st4,pi4,univ4_nama = 0,[],'',' ',0,{},''
     if univ4 and prodi4 and univ4 in UNIVERSITAS_DATA and prodi4 in UNIVERSITAS_DATA[univ4]['prodi']:
         pi4 = UNIVERSITAS_DATA[univ4]['prodi'][prodi4]
-        cf4,al4,_,_,st4 = inferensi_snbt({**base_data,'kesesuaian_jurusan':kes4}, pi4)
+        cf4,al4,_,_,st4 = inferensi_snbt(base_data, pi4)
         l4,b4 = label_cf(cf4); univ4_nama = UNIVERSITAS_DATA[univ4]['nama']
 
     # Rata-rata skor (semua 7 subtest)
